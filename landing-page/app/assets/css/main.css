@@ -1,0 +1,244 @@
+@import "tailwindcss";
+
+/* ===========================
+   GOOGLE FONT
+=========================== */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap");
+
+/* ===========================
+   ROOT
+=========================== */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background: #021b1d;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+/* ===========================
+   SELECTION
+=========================== */
+
+::selection {
+  background: #14b8a6;
+  color: white;
+}
+
+/* ===========================
+   SCROLLBAR
+=========================== */
+
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #05282a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #0f766e;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #14b8a6;
+}
+
+/* Firefox */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #0f766e #05282a;
+}
+
+/* ===========================
+   HERO IMAGE
+=========================== */
+
+.hero-image {
+  animation: heroZoom 20s ease-in-out infinite alternate;
+}
+
+@keyframes heroZoom {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.08);
+  }
+}
+
+/* ===========================
+   FADE UP
+=========================== */
+
+.fade-up {
+  opacity: 0;
+  transform: translateY(40px);
+  animation: fadeUp .9s ease forwards;
+}
+
+.fade-up-delay-1 {
+  animation-delay: .15s;
+}
+
+.fade-up-delay-2 {
+  animation-delay: .35s;
+}
+
+.fade-up-delay-3 {
+  animation-delay: .55s;
+}
+
+.fade-up-delay-4 {
+  animation-delay: .75s;
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===========================
+   FLOATING
+=========================== */
+
+.float {
+  animation: floating 5s ease-in-out infinite;
+}
+
+@keyframes floating {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+/* ===========================
+   BUTTON
+=========================== */
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: .75rem;
+
+  padding: .95rem 2rem;
+
+  border-radius: 999px;
+
+  background: linear-gradient(
+    135deg,
+    #14b8a6,
+    #0f766e
+  );
+
+  color: white;
+
+  font-weight: 600;
+
+  transition: .35s;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 12px 35px rgba(20,184,166,.35);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+
+  color: white;
+
+  font-weight: 600;
+
+  transition: .3s;
+}
+
+.btn-secondary:hover {
+  color: #2dd4bf;
+}
+
+/* ===========================
+   TEXT GRADIENT
+=========================== */
+
+.text-gradient {
+  background: linear-gradient(
+    90deg,
+    #2dd4bf,
+    #5eead4
+  );
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ===========================
+   GLASS (optional)
+=========================== */
+
+.glass {
+  backdrop-filter: blur(18px);
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.08);
+}
+
+/* ===========================
+   GLOW
+=========================== */
+
+.glow {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(90px);
+  opacity: .4;
+  pointer-events: none;
+}
+
+.glow-teal {
+  width: 350px;
+  height: 350px;
+  background: #14b8a6;
+}
+
+.glow-cyan {
+  width: 400px;
+  height: 400px;
+  background: #06b6d4;
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media (max-width:768px){
+
+  h1{
+    line-height:.95;
+  }
+
+  .hero-image{
+    animation:none;
+  }
+
+}

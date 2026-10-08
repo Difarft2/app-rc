@@ -1,0 +1,28 @@
+{
+  "name": "landing-page",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.2.8",
+    "@nuxtjs/robots": "^6.1.2",
+    "@nuxtjs/sitemap": "^8.2.2",
+    "@tailwindcss/vite": "^4.3.1",
+    "aos": "^2.3.4",
+    "axios": "^1.18.1",
+    "dotenv": "^17.4.2",
+    "lucide-vue-next": "^1.0.0",
+    "nuxt": "^4.4.8",
+    "swal": "^0.1.0",
+    "sweetalert2": "^11.26.25",
+    "tailwindcss": "^4.3.1",
+    "vue": "^3.5.38",
+    "vue-router": "^5.1.0"
+  }
+}
