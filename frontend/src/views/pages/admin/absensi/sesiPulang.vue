@@ -69,6 +69,7 @@
                 <tr>
                   <th class="text-center">Hari</th>
                   <th class="text-center">Jam Mulai Pulang</th>
+                  <th class="text-center">Lama Sesi (Menit)</th>
                   <th class="text-center">Aksi</th>
                 </tr>
               </thead>
@@ -85,6 +86,8 @@
                   <td class="text-center">
                     {{ sesi.jam_mulai?.slice(0, 5) }}
                   </td>
+
+                  <td class="text-center">{{ sesi.lama_sesi }} menit</td>
 
                   <td>
                     <div
@@ -310,6 +313,7 @@ const newSesi = ref({
   data_diri_id: '',
   hari: '',
   jam_mulai: '',
+  lama_sesi: 60,
 })
 
 const editedSesi = ref({
@@ -317,6 +321,7 @@ const editedSesi = ref({
   data_diri_id: '',
   hari: '',
   jam_mulai: '',
+  lama_sesi: 60,
 })
 
 const headers = {
@@ -487,6 +492,7 @@ const openAddModal = () => {
     data_diri_id: '',
     hari: '',
     jam_mulai: '',
+    lama_sesi: 60,
   }
 
   showAddModal.value = true
@@ -500,7 +506,10 @@ const addSesi = async () => {
   if (
     !newSesi.value.data_diri_id ||
     !newSesi.value.hari ||
-    !newSesi.value.jam_mulai
+    !newSesi.value.jam_mulai ||
+    !Number.isInteger(newSesi.value.lama_sesi) ||
+    newSesi.value.lama_sesi < 1 ||
+    newSesi.value.lama_sesi > 1440
   ) {
     Swal.fire(
       'Perhatian',
@@ -554,6 +563,7 @@ const openEditModal = sesi => {
     data_diri_id: sesi.data_diri_id,
     hari: sesi.hari,
     jam_mulai: sesi.jam_mulai?.substring(0, 5) || '',
+    lama_sesi: sesi.lama_sesi || 60,
   }
 
   showEditModal.value = true
@@ -590,6 +600,7 @@ const editSesi = async () => {
     const payload = {
       hari: editedSesi.value.hari,
       jam_mulai: editedSesi.value.jam_mulai,
+      lama_sesi: editedSesi.value.lama_sesi,
     }
 
     const res = await axios.put(
