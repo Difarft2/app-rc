@@ -157,22 +157,22 @@ const userRole = userData.role
             to: '/admin/jadwal-guru',
             icon: 'ri-calendar-line',
           }" />
-        <!-- <VerticalNavSectionTitle
+        <VerticalNavSectionTitle
           :item="{
             heading: 'Sesi Pulang',
-          }" /> -->
-        <!-- <VerticalNavLink
+          }" />
+        <VerticalNavLink
           :item="{
             title: 'Sesi Pulang Guru',
             to: '/admin/sesi-pulang-guru',
             icon: 'ri-time-line',
-          }" /> -->
-        <!-- <VerticalNavLink
+          }" />
+        <VerticalNavLink
           :item="{
             title: 'Jadwal Pulang Guru',
             to: '/admin/jadwal-pulang-guru',
             icon: 'ri-calendar-line',
-          }" /> -->
+          }" />
       </VerticalNavGroup>
       <VerticalNavGroup :item="{ title: 'Log Absensi', icon: 'ri-check-double-line' }">
         <VerticalNavLink
@@ -180,11 +180,11 @@ const userRole = userData.role
             title: 'Absensi Masuk',
             to: '/admin/log-absensi',
           }" />
-        <!-- <VerticalNavLink
+        <VerticalNavLink
           :item="{
             title: 'Absensi Pulang',
             to: '/admin/log-absensi-pulang',
-          }" /> -->
+          }" />
       </VerticalNavGroup>
       <VerticalNavLink
         :item="{
