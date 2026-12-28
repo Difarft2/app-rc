@@ -245,9 +245,13 @@ class JadwalPulangController extends Controller
         }
 
         DB::transaction(function () use ($jadwal, $status) {
-            $jadwal->update([
-                'status_jadwal' => $status,
-            ]);
+            $changes = ['status_jadwal' => $status];
+
+            if ($status === 'dimulai' && $jadwal->status_jadwal !== 'dimulai') {
+                $changes['dimulai_pada'] = now();
+            }
+
+            $jadwal->update($changes);
 
             if ($status !== 'selesai' || !$jadwal->sesiPulang) {
                 return;
