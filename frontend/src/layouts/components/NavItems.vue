@@ -153,7 +153,7 @@ const userRole = userData.role
           }" />
         <VerticalNavLink
           :item="{
-            title: 'Jadwal Guru',
+            title: 'Jadwal Masuk Guru',
             to: '/admin/jadwal-guru',
             icon: 'ri-calendar-line',
           }" />
