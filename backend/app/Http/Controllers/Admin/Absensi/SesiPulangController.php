@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Admin\Absensi;
 use App\Http\Controllers\Controller;
 use App\Models\SesiPulang;
 use Illuminate\Http\Request;
-// use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rule;
 
 class SesiPulangController extends Controller
 {
@@ -46,9 +46,19 @@ class SesiPulangController extends Controller
             'hari' => [
                 'required',
                 'string',
-                'max:20',
+                Rule::in(['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu']),
             ],
         ]);
+
+        $sesiSudahAda = SesiPulang::where('data_diri_id', $validated['data_diri_id'])
+            ->where('hari', $validated['hari'])
+            ->exists();
+
+        if ($sesiSudahAda) {
+            return response()->json([
+                'message' => 'Guru sudah memiliki sesi pulang pada hari tersebut.',
+            ], 409);
+        }
 
         $sesi = SesiPulang::create($validated);
 
@@ -78,9 +88,40 @@ class SesiPulangController extends Controller
                 'sometimes',
                 'required',
                 'string',
-                'max:20',
+                Rule::in(['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu']),
             ],
         ]);
+
+        $perubahanIdentitasSesi = (
+            isset($validated['data_diri_id']) &&
+            (int) $validated['data_diri_id'] !== (int) $sesi->data_diri_id
+        ) || (
+            isset($validated['hari']) &&
+            $validated['hari'] !== $sesi->hari
+        ) || (
+            isset($validated['jam_mulai']) &&
+            $validated['jam_mulai'] !== substr((string) $sesi->jam_mulai, 0, 5)
+        );
+
+        if ($perubahanIdentitasSesi && $sesi->absensiPulangs()->exists()) {
+            return response()->json([
+                'message' => 'Sesi tidak dapat diubah karena sudah memiliki riwayat absensi pulang.',
+            ], 422);
+        }
+
+        $dataDiriId = $validated['data_diri_id'] ?? $sesi->data_diri_id;
+        $hari = $validated['hari'] ?? $sesi->hari;
+
+        $duplikat = SesiPulang::where('data_diri_id', $dataDiriId)
+            ->where('hari', $hari)
+            ->where('id', '!=', $sesi->id)
+            ->exists();
+
+        if ($duplikat) {
+            return response()->json([
+                'message' => 'Guru sudah memiliki sesi pulang pada hari tersebut.',
+            ], 409);
+        }
 
         $sesi->update($validated);
 
@@ -93,6 +134,12 @@ class SesiPulangController extends Controller
     public function destroy($id)
     {
         $sesi = SesiPulang::findOrFail($id);
+
+        if ($sesi->absensiPulangs()->exists()) {
+            return response()->json([
+                'message' => 'Sesi tidak dapat dihapus karena sudah memiliki riwayat absensi pulang.',
+            ], 422);
+        }
 
         $sesi->delete();
 
