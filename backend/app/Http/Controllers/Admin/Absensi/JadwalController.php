@@ -4,9 +4,9 @@ namespace App\Http\Controllers\Admin\Absensi;
 
 
 use Carbon\Carbon;
+use App\Models\Absensi;
 use App\Models\Sesi;
 use App\Models\Jadwal;
-use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
 
 class JadwalController extends Controller
@@ -26,7 +26,9 @@ class JadwalController extends Controller
 
         $jadwal = Jadwal::with([
             'sesi.dataDiri'
-        ])->get();
+        ])
+            ->whereDate('created_at', Carbon::today())
+            ->get();
 
         return response()->json([
             'message' => 'Jadwal berhasil ditemukan',
@@ -50,7 +52,9 @@ class JadwalController extends Controller
         $created = 0;
         foreach ($sesi as $s) {
             // Cek apakah sesi ini sudah punya jadwal
-            $jadwal = Jadwal::where('sesi_id', $s->id)->first();
+            $jadwal = Jadwal::where('sesi_id', $s->id)
+                ->whereDate('created_at', Carbon::today())
+                ->first();
 
             if (!$jadwal) {
                 Jadwal::create([
@@ -82,12 +86,22 @@ class JadwalController extends Controller
         //     ], 404);
         // }
 
-        DB::statement('SET FOREIGN_KEY_CHECKS=0;');
-        Jadwal::truncate();
-        DB::statement('SET FOREIGN_KEY_CHECKS=1;');
+        $jadwalHariIni = Jadwal::whereDate('created_at', Carbon::today());
+
+        $memilikiAbsensi = Absensi::whereIn('jadwal_id', $jadwalHariIni->select('id'))
+            ->exists();
+
+        if ($memilikiAbsensi) {
+            return response()->json([
+                'message' => 'Jadwal hari ini tidak dapat dihapus karena sudah memiliki riwayat absensi.',
+            ], 422);
+        }
+
+        $jumlahDihapus = $jadwalHariIni->delete();
 
         return response()->json([
-            'message' => 'Jadwal berhasil dihapus',
+            'message' => 'Jadwal hari ini berhasil dihapus.',
+            'jumlah_dihapus' => $jumlahDihapus,
         ]);
     }
 
