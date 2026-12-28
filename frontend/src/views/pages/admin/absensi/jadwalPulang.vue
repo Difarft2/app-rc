@@ -90,6 +90,7 @@
                 <tr>
                   <th class="text-center">Hari</th>
                   <th class="text-center">Jam Mulai Pulang</th>
+                  <th class="text-center">Durasi</th>
                   <th class="text-center">Status Jadwal</th>
                   <th class="text-center">Aksi</th>
                 </tr>
@@ -107,6 +108,8 @@
                   <td class="text-center">
                     {{ jadwal.jam_mulai?.slice(0, 5) }}
                   </td>
+
+                  <td class="text-center">{{ jadwal.lama_sesi }} menit</td>
 
                   <td class="text-center">
                     <VChip
@@ -238,6 +241,7 @@ const groupedJadwals = computed(() => {
       id: item.id,
       hari: sesi?.hari,
       jam_mulai: sesi?.jam_mulai,
+      lama_sesi: sesi?.lama_sesi,
       status_jadwal: item.status_jadwal,
     })
   })
