@@ -192,6 +192,17 @@
               class="mb-3"
               type="time"
             />
+
+            <VTextField
+              v-model.number="newSesi.lama_sesi"
+              label="Lama Sesi (menit)"
+              type="number"
+              min="1"
+              max="1440"
+              variant="outlined"
+              density="compact"
+              class="mb-3"
+            />
           </VForm>
         </VCardText>
 
@@ -253,6 +264,17 @@
               density="compact"
               class="mb-3"
               type="time"
+            />
+
+            <VTextField
+              v-model.number="editedSesi.lama_sesi"
+              label="Lama Sesi (menit)"
+              type="number"
+              min="1"
+              max="1440"
+              variant="outlined"
+              density="compact"
+              class="mb-3"
             />
           </VForm>
         </VCardText>
@@ -577,13 +599,17 @@ const closeEditModal = () => {
     data_diri_id: '',
     hari: '',
     jam_mulai: '',
+    lama_sesi: 60,
   }
 }
 
 const editSesi = async () => {
   if (
     !editedSesi.value.hari ||
-    !editedSesi.value.jam_mulai
+    !editedSesi.value.jam_mulai ||
+    !Number.isInteger(editedSesi.value.lama_sesi) ||
+    editedSesi.value.lama_sesi < 1 ||
+    editedSesi.value.lama_sesi > 1440
   ) {
     Swal.fire(
       'Perhatian',
