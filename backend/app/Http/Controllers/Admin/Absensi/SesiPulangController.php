@@ -1,11 +1,11 @@
 <?php
 
-namespace App\\Http\\Controllers\\Admin\\Absensi;
+namespace App\Http\Controllers\Admin\Absensi;
 
-use App\\Http\\Controllers\\Controller;
-use App\\Models\\SesiPulang;
-use Illuminate\\Http\\Request;
-use Illuminate\\Validation\\Rule;
+use App\Http\Controllers\Controller;
+use App\Models\SesiPulang;
+use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class SesiPulangController extends Controller
 {
