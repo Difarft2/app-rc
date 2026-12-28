@@ -23,6 +23,7 @@ class JadwalGuruController extends Controller
             ->whereHas('sesi', function ($query) use ($hariIni) {
                 $query->where('hari', $hariIni);
             })
+            ->whereDate('created_at', Carbon::today())
             ->get();
 
         if ($jadwal->isEmpty()) {
