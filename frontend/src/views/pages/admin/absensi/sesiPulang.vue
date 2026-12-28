@@ -87,7 +87,7 @@
                     {{ sesi.jam_mulai?.slice(0, 5) }}
                   </td>
 
-                  <td class="text-center">{{ sesi.lama_sesi }} menit</td>
+                  <td class="text-center">{{ Number(sesi.lama_sesi ?? 60) }} menit</td>
 
                   <td>
                     <div
