@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers\Admin\Absensi;
 
+use App\Helpers\PeriodeHelper;
 use App\Http\Controllers\Controller;
+use App\Models\AbsensiPulang;
 use App\Models\JadwalPulang;
 use App\Models\SesiPulang;
 use Illuminate\Http\Request;
@@ -54,6 +56,16 @@ class JadwalPulangController extends Controller
                 'exists:sesi_pulangs,id',
             ],
         ]);
+
+        $jadwalHariIniSudahAda = JadwalPulang::where('sesi_pulang_id', $validated['sesi_pulang_id'])
+            ->whereDate('created_at', now()->toDateString())
+            ->exists();
+
+        if ($jadwalHariIniSudahAda) {
+            return response()->json([
+                'message' => 'Jadwal untuk sesi ini sudah dibuat hari ini.',
+            ], 409);
+        }
 
         $jadwal = JadwalPulang::create([
             'token' => Str::random(64),
@@ -172,6 +184,16 @@ class JadwalPulangController extends Controller
             ],
         ]);
 
+        if (
+            isset($validated['sesi_pulang_id']) &&
+            (int) $validated['sesi_pulang_id'] !== (int) $jadwal->sesi_pulang_id &&
+            ($jadwal->status_jadwal !== 'belum_mulai' || $jadwal->absensiPulangs()->exists())
+        ) {
+            return response()->json([
+                'message' => 'Sesi jadwal tidak dapat diubah setelah jadwal dimulai atau memiliki riwayat absensi.',
+            ], 422);
+        }
+
         $jadwal->update($validated);
 
         return response()->json([
@@ -184,7 +206,7 @@ class JadwalPulangController extends Controller
 
     public function editStatusJadwal($id, $status)
     {
-        $jadwal = JadwalPulang::findOrFail($id);
+        $jadwal = JadwalPulang::with('sesiPulang')->findOrFail($id);
 
         validator(
             ['status' => $status],
@@ -200,13 +222,56 @@ class JadwalPulangController extends Controller
             ]
         )->validate();
 
-        $jadwal->update([
-            'status_jadwal' => $status,
-        ]);
+        if (
+            $jadwal->status_jadwal === 'selesai' &&
+            $status !== 'selesai'
+        ) {
+            return response()->json([
+                'message' => 'Jadwal yang sudah selesai tidak dapat dibuka kembali.',
+            ], 422);
+        }
+
+        if (
+            $jadwal->status_jadwal === 'dimulai' &&
+            $status === 'belum_mulai'
+        ) {
+            return response()->json([
+                'message' => 'Jadwal yang sudah dimulai tidak dapat dikembalikan ke status belum dimulai.',
+            ], 422);
+        }
+
+        DB::transaction(function () use ($jadwal, $status) {
+            $jadwal->update([
+                'status_jadwal' => $status,
+            ]);
+
+            if ($status !== 'selesai' || !$jadwal->sesiPulang) {
+                return;
+            }
+
+            $periode = PeriodeHelper::getOrCreateCurrentPeriode();
+
+            // Catat ketidakhadiran saat admin menutup jadwal. Unique key
+            // jadwal + guru membuat proses ini aman dipanggil berulang.
+            AbsensiPulang::firstOrCreate(
+                [
+                    'jadwal_pulang_id' => $jadwal->id,
+                    'data_diri_id' => $jadwal->sesiPulang->data_diri_id,
+                ],
+                [
+                    'sesi_pulang_id' => $jadwal->sesi_pulang_id,
+                    'periode_id' => $periode->id,
+                    'waktu_absen' => null,
+                    'status_absen' => 'tidak_absen',
+                ]
+            );
+        });
 
         return response()->json([
-            'message' => 'Status jadwal pulang berhasil diperbarui.',
-            'data' => $jadwal->fresh()->load('sesiPulang.dataDiri'),
+            'message' => $status === 'selesai'
+                ? 'Jadwal pulang selesai dan status absensi yang belum tercatat telah ditandai tidak absen.'
+                : 'Status jadwal pulang berhasil diperbarui.',
+            'data' => $jadwal->fresh()->load('sesiPulang.dataDiri', 'absensiPulangs'),
         ]);
     }
 
@@ -219,6 +284,12 @@ class JadwalPulangController extends Controller
         if ($jadwal->absensiPulangs()->exists()) {
             return response()->json([
                 'message' => 'Jadwal tidak dapat dihapus karena sudah memiliki data absensi pulang.',
+            ], 422);
+        }
+
+        if ($jadwal->status_jadwal !== 'belum_mulai') {
+            return response()->json([
+                'message' => 'Jadwal hanya dapat dihapus sebelum dimulai.',
             ], 422);
         }
 
