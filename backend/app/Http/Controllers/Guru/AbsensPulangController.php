@@ -93,11 +93,6 @@ class AbsensPulangController extends Controller
             ], 403);
         }
 
-        // Validasi waktu absensi
-        $jamMulai = Carbon::parse(
-            $today->format('Y-m-d') . ' ' . $sesi->jam_mulai
-        );
-
         // Cek sudah absen
         $cekAbsen = AbsensiPulang::where('jadwal_pulang_id', $jadwal->id)
             ->where('data_diri_id', $dataDiri->id)
