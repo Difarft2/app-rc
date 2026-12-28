@@ -1,4 +1,3 @@
-```vue
 <script setup>
 import { ref, onMounted, computed } from 'vue'
 import axios from 'axios'
@@ -363,4 +362,3 @@ onMounted(() => {
     </VCard>
   </VCol>
 </template>
-```
