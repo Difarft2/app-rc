@@ -23,6 +23,7 @@ class JadwalPulangGuruController extends Controller
             ->whereHas('sesiPulang', function ($query) use ($hariIni) {
                 $query->where('hari', $hariIni);
             })
+            ->whereDate('created_at', Carbon::today())
             ->get();
 
         return response()->json([
@@ -55,11 +56,11 @@ class JadwalPulangGuruController extends Controller
         $jadwalIds = JadwalPulang::whereHas('sesiPulang', function ($query) use ($hariIni, $dataDiri) {
             $query->where('hari', $hariIni)
                 ->where('data_diri_id', $dataDiri->id);
-        })->pluck('id');
+        })->whereDate('created_at', Carbon::today())->pluck('id');
 
         $absen = AbsensiPulang::where('data_diri_id', $dataDiri->id)
             ->whereIn('jadwal_pulang_id', $jadwalIds)
-            ->whereDate('waktu_absen', Carbon::today())
+            ->whereDate('created_at', Carbon::today())
             ->get([
                 'id',
                 'jadwal_pulang_id',
