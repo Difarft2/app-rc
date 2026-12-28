@@ -159,12 +159,13 @@ class JadwalPulangController extends Controller
             ], 422);
         }
 
-        $jumlahDihapus = JadwalPulang::count();
+        $jadwalHariIni = JadwalPulang::whereDate('created_at', now()->toDateString())
+            ->where('status_jadwal', 'belum_mulai');
 
-        JadwalPulang::query()->delete();
+        $jumlahDihapus = $jadwalHariIni->delete();
 
         return response()->json([
-            'message' => 'Semua jadwal pulang berhasil dihapus.',
+            'message' => 'Jadwal pulang hari ini yang belum dimulai berhasil dihapus. Riwayat hari sebelumnya tetap dipertahankan.',
             'jumlah_dihapus' => $jumlahDihapus,
         ]);
     }
