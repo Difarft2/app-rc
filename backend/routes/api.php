@@ -4,8 +4,10 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\AuthController;
 
 use App\Http\Controllers\Guru\AbsensController;
+use App\Http\Controllers\Guru\AbsensPulangController;
 use App\Http\Controllers\Guru\DataDiriGuruController;
 use App\Http\Controllers\Guru\JadwalGuruController;
+use App\Http\Controllers\Guru\JadwalPulangGuruController;
 use App\Http\Controllers\Guru\GetDataController;
 use App\Http\Controllers\Guru\SlipGajiGuruController;
 
@@ -22,6 +24,9 @@ use App\Http\Controllers\Admin\Pendaftaran\TahunAjaranController;
 use App\Http\Controllers\Admin\PengaturanController;
 use App\Http\Controllers\Admin\PeriodeController;
 use App\Http\Controllers\Admin\Gaji\SlipGajiController;
+use App\Http\Controllers\Admin\Absensi\AbsensiPulangController;
+use App\Http\Controllers\Admin\Absensi\SesiPulangController;
+use App\Http\Controllers\Admin\Absensi\JadwalPulangController;
 
 
 Route::prefix('auth')->group(function () {
@@ -91,7 +96,7 @@ Route::middleware(['auth:sanctum', 'role:admin'])->prefix('admin')->group(functi
     //Absensi
     Route::get('/absensi/get-all', [AbsensiController::class, 'index']);
     Route::get('/absensi/export', [AbsensiController::class, 'export']);
-    Route::get('/absensi/cetak',[AbsensiController::class, 'cetakAbsensi']);
+    Route::get('/absensi/cetak', [AbsensiController::class, 'cetakAbsensi']);
 
     //pengaturan
     Route::get('/pengaturan/status-pendaftaran', [PengaturanController::class, 'status']);
@@ -127,6 +132,32 @@ Route::middleware(['auth:sanctum', 'role:admin'])->prefix('admin')->group(functi
     Route::patch('/slip-gaji/status/{id}', [SlipGajiController::class, 'updateStatus']);
     Route::delete('/slip-gaji/delete/{id}', [SlipGajiController::class, 'destroy']);
     Route::get('/slip-gaji/{id}/cetak', [SlipGajiController::class, 'cetak']);
+
+    // Absensi Pulang
+// Absensi Pulang
+    Route::get('/absensi-pulang/get-all', [AbsensiPulangController::class, 'index']);
+    Route::get('/absensi-pulang/cetak', [AbsensiPulangController::class, 'cetakAbsensi']);
+    Route::get('/absensi-pulang/detail/{id}', [AbsensiPulangController::class, 'show']);
+    // Route::post('/absensi-pulang/create', [AbsensiPulangController::class, 'store']);
+    // Route::put('/absensi-pulang/update/{id}', [AbsensiPulangController::class, 'update']);
+    // Route::delete('/absensi-pulang/delete/{id}', [AbsensiPulangController::class, 'destroy']);
+
+    //sesi pulang
+    Route::get('/sesi-pulang/get-all', [SesiPulangController::class, 'index']);
+    Route::post('/sesi-pulang/create', [SesiPulangController::class, 'store']);
+    Route::get('/sesi-pulang/detail/{id}', [SesiPulangController::class, 'show']);
+    Route::put('/sesi-pulang/update/{id}', [SesiPulangController::class, 'update']);
+    Route::delete('/sesi-pulang/delete/{id}', [SesiPulangController::class, 'destroy']);
+
+    //jadwal pulang
+    Route::get('/jadwal-pulang/get-all', [JadwalPulangController::class, 'index']);
+    Route::post('/jadwal-pulang/create', [JadwalPulangController::class, 'store']);
+    Route::get('/jadwal-pulang/detail/{id}', [JadwalPulangController::class, 'show']);
+    Route::put('/jadwal-pulang/update/{id}', [JadwalPulangController::class, 'update']);
+    Route::delete('/jadwal-pulang/delete/{id}', [JadwalPulangController::class, 'destroy']);
+    Route::put('/jadwal-pulang/edit-status/{id}/{status}', [JadwalPulangController::class, 'editStatusJadwal']);
+    Route::get('/jadwal-pulang/buat-jadwal-hari-ini', [JadwalPulangController::class, 'buatJadwalHariIni']);
+    Route::get('/jadwal-pulang/hapus-jadwal', [JadwalPulangController::class, 'hapusJadwal']);
 });
 
 // Guru Routes
@@ -153,4 +184,21 @@ Route::middleware(['auth:sanctum', 'role:guru'])->prefix('guru')->group(function
     Route::delete('/slip-gaji/delete/{id}', [SlipGajiGuruController::class, 'destroy']);
     Route::post('/slip-gaji/create', [SlipGajiGuruController::class, 'store']);
     Route::get('/slip-gaji/{id}/cetak', [SlipGajiGuruController::class, 'cetakGuru']);
+
+    // Absensi Pulang
+    Route::post('/absensi-pulang/absen', [
+        AbsensPulangController::class,
+        'absen'
+    ]);
+
+    // Jadwal Pulang
+    Route::get('/jadwal-pulang', [
+        JadwalPulangGuruController::class,
+        'index',
+    ]);
+
+    Route::get('/jadwal-pulang/absen/{id}', [
+        JadwalPulangGuruController::class,
+        'status',
+    ]);
 });

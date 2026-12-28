@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Guru;
 
 use App\Http\Controllers\Controller;
 use App\Models\Absensi;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Carbon\Carbon;
 use App\Models\Jadwal;
@@ -53,13 +52,13 @@ class JadwalGuruController extends Controller
     //         'data' => $absen,
     //     ]);
     // }
-    
+
     public function statusAbsen($id)
     {
         $absen = Absensi::where('data_diri_id', $id)
             ->whereDate('waktu_absen', Carbon::today())
             ->get();
-    
+
         return response()->json([
             'message' => 'Absen berhasil ditemukan',
             'data' => $absen,

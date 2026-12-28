@@ -1,0 +1,61 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.*.example
+
+# Dependencies
+**/vendor/
+**/node_modules/
+
+# Laravel
+backend/storage/*.key
+backend/storage/logs/*
+backend/bootstrap/cache/*
+backend/public/storage
+
+# Frontend Build
+frontend/dist/
+frontend/.vite/
+
+# Nuxt
+landing-page/.nuxt/
+landing-page/.output/
+landing-page/dist/
+landing-page/.data/
+
+# Logs
+*.log
+error_log
+**/error_log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Database Backups
+*.sql
+*.sql.gz
+*.dump
+
+# Archives
+*.zip
+
+# Build Output
+**/dist/
+**/.nuxt/
+**/.output/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Temporary Files
+*.tmp
+*.bak
+*.swp

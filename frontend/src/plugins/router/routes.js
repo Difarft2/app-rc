@@ -45,6 +45,24 @@ export const routes = [
         },
       },
       {
+        path: 'sesi-pulang-guru',
+        name: 'sesi-pulang-guru',
+        component: () => import('@/views/pages/admin/absensi/sesiPulang.vue'),
+        meta: {
+          requiresAuth: true,
+          allowedRoles: ['admin'],
+        },
+      },
+      {
+        path: 'jadwal-pulang-guru',
+        name: 'jadwal-pulang-guru',
+        component: () => import('@/views/pages/admin/absensi/jadwalPulang.vue'),
+        meta: {
+          requiresAuth: true,
+          allowedRoles: ['admin'],
+        },
+      },
+      {
         path: 'app-settings',
         name: 'app-settings',
         component: () => import('@/views/pages/admin/panelsetting.vue'),
@@ -75,6 +93,15 @@ export const routes = [
         path: 'log-absensi',
         name: 'log-absensi',
         component: () => import('@/views/pages/admin/absensi/logAbsensi.vue'),
+        meta: {
+          requiresAuth: true,
+          allowedRoles: ['admin'],
+        },
+      },
+      {
+        path: 'log-absensi-pulang',
+        name: 'log-absensi-pulang',
+        component: () => import('@/views/pages/admin/absensi/logAbsensiPulang.vue'),
         meta: {
           requiresAuth: true,
           allowedRoles: ['admin'],

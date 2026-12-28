@@ -130,7 +130,7 @@ class AbsensController extends Controller
         // HITUNG STATUS ABSEN
         // ==============================
 
-        // Pastikan relasi sesi tersedia
+        // Pastikan relasi sesi tersedia]
         $jadwal->loadMissing('sesi');
 
         if (!$jadwal->sesi) {
