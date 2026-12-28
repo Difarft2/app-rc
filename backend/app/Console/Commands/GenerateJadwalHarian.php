@@ -1,14 +1,14 @@
 <?php
 
-namespace App\\Console\\Commands;
+namespace App\Console\Commands;
 
-use Illuminate\\Console\\Command;
-use Carbon\\Carbon;
-use App\\Models\\Sesi;
-use App\\Models\\Jadwal;
-use App\\Models\\SesiPulang;
-use App\\Models\\JadwalPulang;
-use Illuminate\\Support\\Facades\\DB;
+use Illuminate\Console\Command;
+use Carbon\Carbon;
+use App\Models\Sesi;
+use App\Models\Jadwal;
+use App\Models\SesiPulang;
+use App\Models\JadwalPulang;
+use Illuminate\Support\Facades\DB;
 
 class GenerateJadwalHarian extends Command
 {
