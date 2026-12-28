@@ -5,7 +5,9 @@ namespace App\Console\Commands;
 use App\Models\SettingApps;
 use Illuminate\Console\Command;
 use App\Models\Jadwal;
+use App\Models\JadwalPulang;
 use App\Models\Absensi;
+use App\Models\AbsensiPulang;
 use App\Helpers\PeriodeHelper;
 use Carbon\Carbon;
 
