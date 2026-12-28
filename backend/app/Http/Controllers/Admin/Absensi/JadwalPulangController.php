@@ -149,10 +149,12 @@ class JadwalPulangController extends Controller
 
     public function hapusJadwal()
     {
-        // Jangan hapus jadwal jika sudah memiliki riwayat absensi.
-        $memilikiAbsensi = JadwalPulang::whereHas(
-            'absensiPulangs'
-        )->exists();
+        // Periksa hanya jadwal hari ini yang belum dimulai. Riwayat
+        // dari hari sebelumnya tidak boleh menghalangi pengelolaan hari ini.
+        $memilikiAbsensi = JadwalPulang::whereDate('created_at', now()->toDateString())
+            ->where('status_jadwal', 'belum_mulai')
+            ->whereHas('absensiPulangs')
+            ->exists();
 
         if ($memilikiAbsensi) {
             return response()->json([
