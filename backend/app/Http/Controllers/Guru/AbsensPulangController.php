@@ -73,6 +73,19 @@ class AbsensPulangController extends Controller
             ], 403);
         }
 
+        // Pastikan durasi sesi belum habis. Fallback jam terjadwal
+        // dipakai untuk jadwal lama yang belum memiliki dimulai_pada.
+        $waktuMulai = $jadwal->dimulai_pada
+            ?? Carbon::parse($jadwal->created_at->toDateString() . ' ' . $sesi->jam_mulai);
+        $waktuSelesai = $waktuMulai->copy()->addMinutes((int) $sesi->lama_sesi);
+
+        if ($now->greaterThanOrEqualTo($waktuSelesai)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Waktu absensi pulang untuk sesi ini sudah habis.',
+            ], 403);
+        }
+
         // Validasi hari
         $daftarHari = [
             'Sunday' => 'Minggu',
