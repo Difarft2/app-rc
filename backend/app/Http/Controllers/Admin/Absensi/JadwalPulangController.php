@@ -22,6 +22,7 @@ class JadwalPulangController extends Controller
         $jadwal = JadwalPulang::with([
             'sesiPulang.dataDiri',
         ])
+            ->whereDate('created_at', now()->toDateString())
             ->latest()
             ->get();
 
