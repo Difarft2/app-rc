@@ -126,7 +126,7 @@ const absenPulang = async (jadwal) => {
     if (!konfirmasiLokasi.isConfirmed) return
 
     const response = await axios.post(
-      `${API_URL}/absensi-pulang/absen`,
+      `${API_URL}/guru/absensi-pulang/absen`,
       {
         jadwal_pulang_id: jadwal.id,
         token: jadwal.token,
