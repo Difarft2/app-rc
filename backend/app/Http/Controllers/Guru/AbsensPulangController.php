@@ -98,24 +98,6 @@ class AbsensPulangController extends Controller
             $today->format('Y-m-d') . ' ' . $sesi->jam_mulai
         );
 
-        $batasAkhir = $jamMulai->copy()->addHours(2);
-
-        if ($now->lt($jamMulai)) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Waktu absensi pulang belum dibuka.',
-                'jam_mulai' => $jamMulai->format('H:i'),
-            ], 403);
-        }
-
-        if ($now->gt($batasAkhir)) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Waktu absensi pulang sudah berakhir.',
-                'batas_absen' => $batasAkhir->format('H:i'),
-            ], 403);
-        }
-
         // Cek sudah absen
         $cekAbsen = AbsensiPulang::where('jadwal_pulang_id', $jadwal->id)
             ->where('data_diri_id', $dataDiri->id)
@@ -227,7 +209,6 @@ class AbsensPulangController extends Controller
                 'status_absen' => $absensi->status_absen,
                 'lokasi' => $usedLocation,
                 'jarak' => round($distanceUsed, 2),
-                'batas_absen' => $batasAkhir->format('H:i'),
             ],
         ]);
     }
