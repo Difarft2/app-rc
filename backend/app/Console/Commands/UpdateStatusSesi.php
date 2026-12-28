@@ -119,7 +119,81 @@ class UpdateStatusSesi extends Command
         //     "{$updatedCount} jadwal berhasil diupdate."
         // );
 
+        $this->updateStatusJadwalPulang($toleransi_awal);
+
         return Command::SUCCESS;
+    }
+
+    /**
+     * Siklus jadwal pulang mengikuti pola jadwal masuk, tetapi durasinya
+     * berasal dari sesi_pulangs.lama_sesi dan dihitung dari dimulai_pada.
+     */
+    private function updateStatusJadwalPulang(int $toleransiAwal): void
+    {
+        $now = Carbon::now();
+        $jadwals = JadwalPulang::with('sesiPulang.dataDiri')
+            ->whereDate('created_at', Carbon::today())
+            ->whereIn('status_jadwal', ['belum_mulai', 'dimulai'])
+            ->get();
+
+        foreach ($jadwals as $jadwal) {
+            $sesi = $jadwal->sesiPulang;
+
+            if (!$sesi) {
+                continue;
+            }
+
+            $jamMulai = Carbon::today()->setTimeFromTimeString((string) $sesi->jam_mulai);
+            $mulaiOtomatis = $jamMulai->copy()->subMinutes($toleransiAwal);
+
+            if (
+                $jadwal->status_jadwal === 'belum_mulai' &&
+                $now->greaterThanOrEqualTo($mulaiOtomatis)
+            ) {
+                $jadwal->update([
+                    'status_jadwal' => 'dimulai',
+                    'dimulai_pada' => $now,
+                ]);
+            }
+
+            if ($jadwal->status_jadwal !== 'dimulai') {
+                continue;
+            }
+
+            $waktuMulai = $jadwal->dimulai_pada;
+
+            // Backfill aman untuk jadwal dimulai sebelum kolom dimulai_pada tersedia.
+            if (!$waktuMulai) {
+                $waktuMulai = $jamMulai;
+                $jadwal->update(['dimulai_pada' => $waktuMulai]);
+            }
+
+            $waktuSelesai = $waktuMulai->copy()->addMinutes(max(1, (int) $sesi->lama_sesi));
+
+            if ($now->greaterThanOrEqualTo($waktuSelesai)) {
+                $jadwal->update(['status_jadwal' => 'selesai']);
+
+                $dataDiri = $sesi->dataDiri;
+                if (!$dataDiri) {
+                    continue;
+                }
+
+                $periode = PeriodeHelper::getOrCreateCurrentPeriode();
+
+                AbsensiPulang::firstOrCreate(
+                    [
+                        'jadwal_pulang_id' => $jadwal->id,
+                        'data_diri_id' => $dataDiri->id,
+                    ],
+                    [
+                        'sesi_pulang_id' => $sesi->id,
+                        'periode_id' => $periode->id,
+                        'waktu_absen' => null,
+                        'status_absen' => 'tidak_absen',
+                    ]
+                );
+            }
+        }
     }
 
 
