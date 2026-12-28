@@ -86,9 +86,10 @@ class JadwalController extends Controller
         //     ], 404);
         // }
 
-        $jadwalHariIni = Jadwal::whereDate('created_at', Carbon::today());
+        $jadwalIdsHariIni = Jadwal::whereDate('created_at', Carbon::today())
+            ->pluck('id');
 
-        $memilikiAbsensi = Absensi::whereIn('jadwal_id', $jadwalHariIni->select('id'))
+        $memilikiAbsensi = Absensi::whereIn('jadwal_id', $jadwalIdsHariIni)
             ->exists();
 
         if ($memilikiAbsensi) {
