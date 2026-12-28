@@ -399,8 +399,8 @@ const buatJadwal = async () => {
 
 const hapusJadwal = async () => {
   const result = await Swal.fire({
-    title: 'Hapus Semua Jadwal Pulang',
-    text: 'Apakah Anda yakin ingin menghapus semua jadwal pulang?',
+    title: 'Hapus Jadwal Pulang Hari Ini',
+    text: 'Jadwal hari ini yang belum dimulai akan dihapus. Riwayat dan jadwal yang sudah dimulai tidak akan dihapus.',
     icon: 'warning',
     showCancelButton: true,
     confirmButtonText: 'Ya, Hapus',
@@ -420,7 +420,7 @@ const hapusJadwal = async () => {
 
     await Swal.fire(
       'Berhasil',
-      res.data.message || 'Semua jadwal pulang berhasil dihapus.',
+      res.data.message || 'Jadwal pulang hari ini berhasil dibersihkan.',
       'success',
     )
 
